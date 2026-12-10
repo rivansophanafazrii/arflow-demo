@@ -8,6 +8,7 @@ const CONFIG = {
   whatsapp: "6289660481186", // country code first, no "+" or spaces
   email: "domain@example.com",
   maxLoadWait: 20000, // ms: the page opens anyway if a video fails or is slow
+  fullscreenButtonVisibleMs: 3000, // touch: how long the button stays after a tap
 };
 
 const MESSAGES = {
@@ -100,7 +101,12 @@ function loadFrame(frame) {
 
     const player = createPlayer(frame, src, resolve);
     player.classList.add("media__player");
-    frame.append(player, createFullscreenButton(frame));
+    frame.append(player);
+    // The hero keeps its native player controls (which already include fullscreen)
+    if (!frame.classList.contains("hero__reel")) {
+      frame.append(createFullscreenButton(frame));
+      revealButtonOnTouch(frame);
+    }
 
     if (player.tagName === "VIDEO" && !prefersReducedMotion) {
       player.play().catch(() => {
@@ -168,6 +174,20 @@ function createFullscreenButton(frame) {
     toggleFullscreen(frame.querySelector(".media__player")),
   );
   return button;
+}
+
+/** Touch screens have no hover: a tap on the frame shows the button for a few seconds. */
+function revealButtonOnTouch(frame) {
+  let timer;
+  frame.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse") return;
+    frame.classList.add("show-controls");
+    clearTimeout(timer);
+    timer = setTimeout(
+      () => frame.classList.remove("show-controls"),
+      CONFIG.fullscreenButtonVisibleMs,
+    );
+  });
 }
 
 function toggleFullscreen(player) {

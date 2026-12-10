@@ -634,6 +634,27 @@ button:focus-visible {
   object-fit: cover;
   object-position: center top;
 }
+.about__shape {
+  position: absolute;
+  background: #6e6e7c;
+  border-radius: 50%;
+}
+.about__shape--head {
+  left: 70px;
+  top: 44px;
+  width: 60px;
+  height: 60px;
+}
+.about__shape--body {
+  left: 36px;
+  top: 118px;
+  width: 128px;
+  height: 140px;
+  border-radius: 64px;
+}
+.about__photo.has-photo .about__shape {
+  display: none;
+}
 .about__content {
   display: flex;
   flex-direction: column;
@@ -924,8 +945,18 @@ textarea.form__input {
     color var(--transition),
     transform var(--transition);
 }
+/* Hidden until the frame is hovered, focused or tapped (touch) */
 .is-playing > .media__fullscreen {
   display: flex;
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+.is-playing:focus-within > .media__fullscreen,
+.is-playing.show-controls > .media__fullscreen {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
 .media__fullscreen:hover,
 .media__fullscreen:focus-visible {
@@ -986,6 +1017,11 @@ textarea.form__input {
 
 /* 7. Interaction (hover-capable devices only) ------------------------------ */
 @media (hover: hover) {
+  .is-playing:hover > .media__fullscreen {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
   .btn:hover {
     transform: translateY(-2px);
   }
@@ -1008,15 +1044,6 @@ textarea.form__input {
   }
   .nav__link:hover {
     color: var(--color-accent);
-  }
-  .is-playing > .media__fullscreen {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  .is-playing:hover > .media__fullscreen,
-  .is-playing > .media__fullscreen:focus-visible {
-    opacity: 1;
-    transform: none;
   }
 }
 
