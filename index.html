@@ -1,810 +1,399 @@
 <!doctype html>
-
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title data-en="arflow.co | Motion Designer for SaaS &amp; Products">
-      arflow.co | Motion Designer untuk SaaS &amp; Produk
-    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>arflow.co | Motion Designer for SaaS &amp; Products</title>
     <meta
-      content="SaaS explainer dan motion ads yang membuat produkmu langsung dimengerti."
-      data-en-content="SaaS explainers and motion ads that make your product instantly clear."
       name="description"
+      content="SaaS explainers and motion ads that make your product instantly clear."
     />
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap"
       rel="stylesheet"
     />
-    <link href="style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Failsafe: never keep the page locked if scripts fail -->
+    <script>
+      setTimeout(function () {
+        document.documentElement.classList.add("is-loaded");
+      }, 25000);
+    </script>
+    <noscript
+      ><style>
+        .loader {
+          display: none;
+        }
+        html,
+        body {
+          overflow: auto !important;
+        }
+      </style></noscript
+    >
   </head>
   <body>
-    <div class="pg">
+    <div class="loader" role="status" aria-live="polite">
+      <div class="loader__logo display">arflow<span>.</span>co</div>
+      <div class="loader__bar">
+        <i class="loader__fill" id="loaderFill"></i>
+      </div>
+      <div class="loader__text" id="loaderText">Loading 0%</div>
+    </div>
+    <div class="page">
       <div class="topbar">
-        <div class="w nav">
-          <span class="k" style="font-size: 22px"
-            >arflow<span style="color: #c6ff3d">.</span>co</span
-          >
-          <nav aria-label="Utama" class="menu" data-en-aria-label="Main">
-            <a class="ln" data-en="Services" href="#layanan">Layanan</a
-            ><a class="ln" data-en="Work" href="#karya">Karya</a
-            ><a class="ln" data-en="Process" href="#proses">Proses</a
-            ><a class="ln" data-en="Pricing" href="#paket">Paket</a
-            ><a class="ln" href="#faq">FAQ</a>
-            <div aria-label="Bahasa / Language" class="lang" role="group">
-              <button aria-pressed="true" data-lang="id" type="button">
-                ID</button
-              ><button aria-pressed="false" data-lang="en" type="button">
-                EN
-              </button>
-            </div>
-            <a
-              class="btn b1"
-              data-en="Start a project"
-              href="#kontak"
-              style="min-height: 44px; padding: 0 22px; font-size: 15px"
-              >Mulai project</a
+        <div class="container nav">
+          <span class="logo display">arflow<span>.</span>co</span>
+          <nav class="nav__links" aria-label="Main">
+            <a class="nav__link" href="#services">Services</a>
+            <a class="nav__link" href="#work">Work</a>
+            <a class="nav__link" href="#process">Process</a>
+            <a class="nav__link" href="#pricing">Pricing</a>
+            <a class="nav__link" href="#faq">FAQ</a>
+            <a class="btn btn--primary nav__cta" href="#contact"
+              >Start a project</a
             >
           </nav>
         </div>
       </div>
       <header>
-        <div class="w s hero">
-          <div class="hero-copy">
-            <span class="ey" style="margin: 0"
+        <div class="container section hero">
+          <div class="hero__copy">
+            <span class="eyebrow eyebrow--flush"
               >MOTION DESIGNER · SAAS &amp; PRODUCT</span
             >
             <h1>
-              <span data-en="Motion that makes your product "
-                >Motion yang bikin produkmu </span
-              ><span data-en="instantly clear." style="color: #c6ff3d"
-                >langsung dimengerti.</span
-              >
+              Motion that makes your product
+              <span class="accent">instantly clear.</span>
             </h1>
-            <p
-              data-en="I create SaaS explainers and motion ads that explain complex features in seconds, so potential users understand, get interested, and find it easier to take the next step."
-              style="font-size: 19px; max-width: 520px"
-            >
-              Saya membuat SaaS explainer dan motion ads yang menjelaskan fitur
-              rumit dalam hitungan detik, supaya calon pengguna paham, tertarik,
-              dan lebih mudah mengambil langkah berikutnya.
+            <p class="hero__lead">
+              I create SaaS explainers and motion ads that explain complex
+              features in seconds, so potential users understand, get
+              interested, and find it easier to take the next step.
             </p>
           </div>
-          <div class="hero-media">
-            <div
-              class="th reel"
-              data-video="video/showreel.mp4"
-              id="reel"
-            ></div>
-            <div class="tags">
+          <div class="hero__media">
+            <div class="media hero__reel" data-video="video/showreel.mp4"></div>
+            <div class="hero__tags">
               <span class="pill">SaaS Explainer</span
               ><span class="pill">Motion Ads</span
               ><span class="pill">Product Launch</span>
             </div>
           </div>
-          <div class="hero-actions">
-            <div class="cta">
-              <a class="btn b1" data-en="View selected work" href="#karya"
-                >Lihat karya terpilih</a
-              ><a
-                class="btn b2"
-                data-en="Chat on WhatsApp"
-                data-wa=""
-                href="#kontak"
-                >Chat via WhatsApp</a
+          <div class="hero__actions">
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#work">View selected work</a>
+              <a class="btn btn--outline" href="#contact" data-whatsapp
+                >Chat on WhatsApp</a
               >
             </div>
-            <span
-              class="mt"
-              data-en="Open for new projects · Reply within 24 hours"
-              >Terbuka untuk project baru · Balasan dalam 24 jam</span
+            <span class="meta"
+              >Open for new projects · Reply within 24 hours</span
             >
           </div>
         </div>
       </header>
       <main>
-        <div class="w s" id="layanan">
-          <span class="ey" data-en="SERVICES">LAYANAN</span>
-          <h2 data-en="What I can make for you." style="margin-bottom: 48px">
-            Apa yang bisa saya buatkan.
-          </h2>
+        <section class="container section" id="services">
+          <span class="eyebrow">SERVICES</span>
+          <h2 class="section__title">What I can make for you.</h2>
           <div class="services">
-            <div class="bc" style="background: #17171d; color: #f4f2ec">
-              <img
-                alt=""
-                class="svc-img"
-                loading="lazy"
-                onerror="this.remove()"
-                onload="this.parentElement.classList.add('has-image')"
-                src="images/layanan-1.jpg"
-              />
-              <div
-                style="
-                  position: absolute;
-                  right: 36px;
-                  top: 60px;
-                  width: 130px;
-                  height: 130px;
-                  border-radius: 65px;
-                  border: 16px solid #c6ff3d;
-                  box-sizing: border-box;
-                "
-              ></div>
-              <div
-                style="
-                  position: absolute;
-                  right: 150px;
-                  top: 30px;
-                  width: 22px;
-                  height: 22px;
-                  border-radius: 11px;
-                  background: #ff5c39;
-                "
-              ></div>
-              <div
-                class="gl"
-                style="
-                  position: absolute;
-                  right: 20px;
-                  top: 74px;
-                  width: 96px;
-                  height: 64px;
-                  border-radius: 16px;
-                "
-              ></div>
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
-              >
-                <span class="nb">01</span
-                ><span class="ar"
-                  ><svg
-                    aria-hidden="true"
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    viewBox="0 0 16 16"
-                    width="16"
-                  >
-                    <path d="M4 12L12 4M5 4h7v7"></path></svg
-                ></span>
+            <article
+              class="service-card service-card--explainer"
+              data-video="video/layanan-1.mp4"
+            >
+              <div class="media__placeholder" aria-hidden="true">
+                <div class="shape shape--ring"></div>
+                <div class="shape shape--dot"></div>
+                <div class="shape shape--glass glass"></div>
               </div>
-              <div style="display: flex; flex-direction: column; gap: 8px">
-                <div
-                  class="k"
-                  style="font-size: 30px; line-height: 1.15; max-width: 260px"
-                >
+              <div class="service-card__top">
+                <span class="service-card__badge">01</span>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">
                   SaaS &amp; Product Explainers
-                </div>
-                <p
-                  data-en="Turn complex software into a clear story that’s a pleasure to watch."
-                  style="font-size: 15px; color: #a6a6b2; max-width: 300px"
-                >
-                  Ubah software yang rumit jadi cerita yang jelas dan enak
-                  ditonton.
+                </h3>
+                <p class="service-card__text">
+                  Turn complex software into a clear story that’s a pleasure to
+                  watch.
                 </p>
               </div>
-            </div>
-            <div class="bc" style="background: #ff5c39; color: #0c0c10">
-              <img
-                alt=""
-                class="svc-img"
-                loading="lazy"
-                onerror="this.remove()"
-                onload="this.parentElement.classList.add('has-image')"
-                src="images/layanan-2.jpg"
-              />
-              <div
-                style="
-                  position: absolute;
-                  right: 84px;
-                  top: 40px;
-                  width: 110px;
-                  height: 110px;
-                  border-radius: 55px;
-                  background: #0c0c10;
-                "
-              ></div>
-              <div
-                class="gl"
-                style="
-                  position: absolute;
-                  right: 40px;
-                  top: 80px;
-                  width: 100px;
-                  height: 62px;
-                  border-radius: 14px;
-                "
-              ></div>
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
-              >
-                <span class="nb">02</span
-                ><span class="ar"
-                  ><svg
-                    aria-hidden="true"
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    viewBox="0 0 16 16"
-                    width="16"
-                  >
-                    <path d="M4 12L12 4M5 4h7v7"></path></svg
-                ></span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 8px">
-                <div
-                  class="k"
-                  style="font-size: 30px; line-height: 1.15; max-width: 260px"
-                >
-                  Motion Ads
-                </div>
-                <p
-                  data-en="Short, product-focused motion for launches, campaigns, and social."
-                  style="font-size: 15px; color: #1a1a1f; max-width: 300px"
-                >
-                  Motion singkat berbasis produk untuk launch, kampanye, dan
-                  sosial.
-                </p>
-              </div>
-            </div>
-            <div class="bc" style="background: #17171d; color: #f4f2ec">
-              <img
-                alt=""
-                class="svc-img"
-                loading="lazy"
-                onerror="this.remove()"
-                onload="this.parentElement.classList.add('has-image')"
-                src="images/layanan-3.jpg"
-              />
-              <div
-                style="
-                  position: absolute;
-                  right: 30px;
-                  top: 56px;
-                  width: 90px;
-                  height: 90px;
-                  border-radius: 45px;
-                  background: #3dd6ff;
-                "
-              ></div>
-              <div
-                class="gl"
-                style="
-                  position: absolute;
-                  right: 64px;
-                  top: 84px;
-                  width: 110px;
-                  height: 66px;
-                  border-radius: 16px;
-                "
-              ></div>
-              <div
-                style="
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                "
-              >
-                <span class="nb">03</span
-                ><span class="ar"
-                  ><svg
-                    aria-hidden="true"
-                    fill="none"
-                    height="16"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    viewBox="0 0 16 16"
-                    width="16"
-                  >
-                    <path d="M4 12L12 4M5 4h7v7"></path></svg
-                ></span>
-              </div>
-              <div style="display: flex; flex-direction: column; gap: 8px">
-                <div
-                  class="k"
-                  style="font-size: 30px; line-height: 1.15; max-width: 260px"
-                >
-                  UI &amp; Product Motion
-                </div>
-                <p
-                  data-en="Bring interfaces, workflows, and product interactions to life."
-                  style="font-size: 15px; color: #a6a6b2; max-width: 300px"
-                >
-                  Hidupkan antarmuka, alur kerja, dan interaksi produk.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div id="karya" style="flex: none">
-          <div class="w s">
-            <span class="ey" data-en="SELECTED WORK">KARYA TERPILIH</span>
-            <h2 data-en="Some of my work." style="margin-bottom: 48px">
-              Beberapa karya saya.
-            </h2>
-            <div class="works">
-              <div class="work main">
-                <div
-                  class="th"
-                  data-video="video/karya-1.mp4"
-                  style="height: 480px"
-                ></div>
-                <div class="cap" data-en="[Project title] · SaaS Explainer">
-                  [Judul project] · SaaS Explainer
-                </div>
-                <span
-                  class="mt"
-                  data-en="Concept project · [1 sentence about what you made]"
-                  >Concept project · [1 kalimat tentang apa yang kamu
-                  buat]</span
-                >
-              </div>
-              <div class="work">
-                <div
-                  class="th"
-                  data-video="video/karya-2.mp4"
-                  style="height: 210px"
-                ></div>
-                <div
-                  class="cap"
-                  data-en="[Project title] · Motion Ads"
-                  style="font-size: 17px"
-                >
-                  [Judul project] · Motion Ads
-                </div>
-              </div>
-              <div class="work">
-                <div
-                  class="th"
-                  data-video="video/karya-3.mp4"
-                  style="height: 210px"
-                ></div>
-                <div
-                  class="cap"
-                  data-en="[Project title] · UI Motion"
-                  style="font-size: 17px"
-                >
-                  [Judul project] · UI Motion
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="w s split" id="proses">
-          <div style="display: flex; flex-direction: column; gap: 20px">
-            <span class="ey" data-en="HOW IT WORKS" style="margin: 0"
-              >CARA KERJA</span
+            </article>
+            <article
+              class="service-card service-card--ads"
+              data-video="video/layanan-2.mp4"
             >
-            <h2 data-en="From brief to final files.">
-              Dari brief sampai file jadi.
-            </h2>
-            <p
-              data-en="A clear flow at every stage, with no surprises at the end."
-              style="font-size: 18px"
+              <div class="media__placeholder" aria-hidden="true">
+                <div class="shape shape--disc"></div>
+                <div class="shape shape--glass glass"></div>
+              </div>
+              <div class="service-card__top">
+                <span class="service-card__badge">02</span>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">Motion Ads</h3>
+                <p class="service-card__text">
+                  Short, product-focused motion for launches, campaigns, and
+                  social.
+                </p>
+              </div>
+            </article>
+            <article
+              class="service-card service-card--ui"
+              data-video="video/layanan-3.mp4"
             >
-              Alur yang jelas di setiap tahap, tanpa kejutan di akhir.
+              <div class="media__placeholder" aria-hidden="true">
+                <div class="shape shape--orb"></div>
+                <div class="shape shape--glass glass"></div>
+              </div>
+              <div class="service-card__top">
+                <span class="service-card__badge">03</span>
+              </div>
+              <div class="service-card__body">
+                <h3 class="service-card__title">UI &amp; Product Motion</h3>
+                <p class="service-card__text">
+                  Bring interfaces, workflows, and product interactions to life.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="container section" id="work">
+          <span class="eyebrow">SELECTED WORK</span>
+          <h2 class="section__title">Some of my work.</h2>
+          <div class="works">
+            <figure class="work work--main">
+              <div
+                class="media work__media"
+                data-video="video/karya-1.mp4"
+              ></div>
+              <figcaption class="work__caption">
+                [Project title] · SaaS Explainer
+              </figcaption>
+              <span class="meta"
+                >Concept project · [1 sentence about what you made]</span
+              >
+            </figure>
+            <figure class="work">
+              <div
+                class="media work__media"
+                data-video="video/karya-2.mp4"
+              ></div>
+              <figcaption class="work__caption">
+                [Project title] · Motion Ads
+              </figcaption>
+            </figure>
+            <figure class="work">
+              <div
+                class="media work__media"
+                data-video="video/karya-3.mp4"
+              ></div>
+              <figcaption class="work__caption">
+                [Project title] · UI Motion
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="container section split" id="process">
+          <div class="split__intro split__intro--sticky">
+            <span class="eyebrow eyebrow--flush">HOW IT WORKS</span>
+            <h2>From brief to final files.</h2>
+            <p class="lead">
+              A clear flow at every stage, with no surprises at the end.
             </p>
-            <span
-              class="pill"
-              data-en="Estimated timeline: 1–3 weeks"
-              style="
-                align-self: flex-start;
-                border-color: #c6ff3d;
-                color: #c6ff3d;
-              "
-              >Estimasi pengerjaan: 1–3 minggu</span
-            >
+            <span class="pill pill--accent">Estimated timeline: 1–3 weeks</span>
           </div>
-          <div class="tl" style="gap: 40px">
-            <div
-              style="
-                position: absolute;
-                left: 17px;
-                top: 18px;
-                bottom: 40px;
-                width: 2px;
-                background: #2a2a33;
-              "
-            ></div>
-            <div
-              style="
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-              "
-            >
-              <span class="dt">1</span>
-              <div
-                class="k"
-                data-en="Brief &amp; Research"
-                style="font-size: 26px; line-height: 1.25; padding-top: 4px"
-              >
-                Brief &amp; Riset
-              </div>
-              <p
-                data-en="I learn how your SaaS works: the product, the user flow, and who will be watching. From there we define the video’s goal, key message, and fitting style references."
-                style="font-size: 17px"
-              >
-                Saya mempelajari cara kerja SaaS-mu: produknya, alur
-                penggunaannya, dan siapa yang akan menonton. Dari situ kita
-                tentukan tujuan video, pesan utama, dan referensi gaya yang
-                cocok.
+          <ol class="timeline">
+            <li class="timeline__step">
+              <span class="timeline__dot">1</span>
+              <h3 class="timeline__title">Brief &amp; Research</h3>
+              <p class="timeline__text">
+                I learn how your SaaS works: the product, the user flow, and who
+                will be watching. From there we define the video’s goal, key
+                message, and fitting style references.
               </p>
-              <div class="ot">
+              <div class="output">
                 <b>OUTPUT</b
-                ><span data-en="Written brief, video goal, and reference list"
-                  >Brief tertulis, tujuan video, dan daftar referensi</span
-                >
+                ><span>Written brief, video goal, and reference list</span>
               </div>
-            </div>
-            <div
-              style="
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-              "
-            >
-              <span class="dt">2</span>
-              <div
-                class="k"
-                style="font-size: 26px; line-height: 1.25; padding-top: 4px"
-              >
-                Script &amp; Storyboard
-              </div>
-              <p
-                data-en="I write a concise, easy-to-follow script, then storyboard it scene by scene so the story is clear before animation starts."
-                style="font-size: 17px"
-              >
-                Saya menulis naskah yang ringkas dan mudah dipahami, lalu
-                menyusun storyboard per scene supaya alur ceritanya jelas
-                sebelum animasi dimulai.
+            </li>
+            <li class="timeline__step">
+              <span class="timeline__dot">2</span>
+              <h3 class="timeline__title">Script &amp; Storyboard</h3>
+              <p class="timeline__text">
+                I write a concise, easy-to-follow script, then storyboard it
+                scene by scene so the story is clear before animation starts.
               </p>
-              <div class="ot">
+              <div class="output">
                 <b>OUTPUT</b
-                ><span data-en="Final script and scene-by-scene storyboard"
-                  >Naskah final dan storyboard per scene</span
-                >
+                ><span>Final script and scene-by-scene storyboard</span>
               </div>
-            </div>
-            <div
-              style="
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-              "
-            >
-              <span class="dt">3</span>
-              <div
-                class="k"
-                style="font-size: 26px; line-height: 1.25; padding-top: 4px"
-              >
-                Style Frame
-              </div>
-              <p
-                data-en="We set the final look: color, typography, and motion style. You review the visual direction through a few key frames before full animation begins."
-                style="font-size: 17px"
-              >
-                Kita menentukan tampilan akhirnya: warna, tipografi, dan gaya
-                gerak. Kamu menilai arah visualnya lewat beberapa frame kunci
-                sebelum animasi penuh dikerjakan.
+            </li>
+            <li class="timeline__step">
+              <span class="timeline__dot">3</span>
+              <h3 class="timeline__title">Style Frame</h3>
+              <p class="timeline__text">
+                We set the final look: color, typography, and motion style. You
+                review the visual direction through a few key frames before full
+                animation begins.
               </p>
-              <div class="ot">
-                <b>OUTPUT</b
-                ><span data-en="2–3 style frames as visual direction"
-                  >2–3 style frame sebagai arah visual</span
-                >
+              <div class="output">
+                <b>OUTPUT</b><span>2–3 style frames as visual direction</span>
               </div>
-            </div>
-            <div
-              style="
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-              "
-            >
-              <span class="dt">4</span>
-              <div
-                class="k"
-                data-en="Animation &amp; Sound"
-                style="font-size: 26px; line-height: 1.25; padding-top: 4px"
-              >
-                Animasi &amp; Sound
-              </div>
-              <p
-                data-en="I produce the animation, sound design, and music, sharing staged previews so you can give feedback before finalizing."
-                style="font-size: 17px"
-              >
-                Animasi, sound design, dan musik dikerjakan, dengan preview
-                bertahap supaya kamu bisa memberi masukan sebelum finalisasi.
+            </li>
+            <li class="timeline__step">
+              <span class="timeline__dot">4</span>
+              <h3 class="timeline__title">Animation &amp; Sound</h3>
+              <p class="timeline__text">
+                I produce the animation, sound design, and music, sharing staged
+                previews so you can give feedback before finalizing.
               </p>
-              <div class="ot">
-                <b>OUTPUT</b
-                ><span data-en="Staged animation previews with sound"
-                  >Preview animasi bertahap beserta sound</span
-                >
+              <div class="output">
+                <b>OUTPUT</b><span>Staged animation previews with sound</span>
               </div>
-            </div>
-            <div
-              style="
-                position: relative;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-              "
-            >
-              <span class="dt">5</span>
-              <div
-                class="k"
-                data-en="Revisions &amp; Delivery"
-                style="font-size: 26px; line-height: 1.25; padding-top: 4px"
-              >
-                Revisi &amp; Delivery
-              </div>
-              <p
-                data-en="Revisions per your package to polish the details, then final files delivered ready for your website, ads, and social media."
-                style="font-size: 17px"
-              >
-                Revisi sesuai paket untuk menyempurnakan detailnya, lalu file
-                final dikirim siap dipakai di website, iklan, dan media sosial.
+            </li>
+            <li class="timeline__step">
+              <span class="timeline__dot">5</span>
+              <h3 class="timeline__title">Revisions &amp; Delivery</h3>
+              <p class="timeline__text">
+                Revisions per your package to polish the details, then final
+                files delivered ready for your website, ads, and social media.
               </p>
-              <div class="ot">
+              <div class="output">
                 <b>OUTPUT</b
-                ><span data-en="Final MP4 files in every ratio you need"
-                  >File final MP4 di semua rasio yang dibutuhkan</span
-                >
+                ><span>Final MP4 files in every ratio you need</span>
               </div>
-            </div>
-          </div>
-        </div>
-        <div class="w s" id="paket">
-          <span class="ey" data-en="PRICING">PAKET</span>
-          <h2
-            data-en="Clear, transparent packages."
-            style="margin-bottom: 14px"
-          >
-            Paket yang jelas dan transparan.
+            </li>
+          </ol>
+        </section>
+        <section class="container section" id="pricing">
+          <span class="eyebrow">PRICING</span>
+          <h2 class="section__title section__title--tight">
+            Clear, transparent packages.
           </h2>
-          <p
-            data-en="Final price depends on project complexity and length."
-            style="font-size: 18px; margin-bottom: 56px"
-          >
-            Harga akhir menyesuaikan kompleksitas dan durasi project.
+          <p class="lead pricing__lead">
+            Final price depends on project complexity and length.
           </p>
           <div class="plans">
-            <div class="pk" style="padding: 28px">
+            <article class="plan">
               <div>
-                <div
-                  style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                  "
-                >
-                  <div class="k" style="font-size: 22px">Quick Ad</div>
+                <div class="plan__head">
+                  <h3 class="plan__name">Quick Ad</h3>
                 </div>
-                <span class="mt" data-en="15 seconds">15 detik</span>
+                <span class="meta">15 seconds</span>
               </div>
               <div>
-                <div
-                  class="k price"
-                  data-en="$450"
-                  style="font-size: 40px; line-height: 1.15"
-                >
-                  Rp8.300.000
-                </div>
-                <p
-                  data-en="Great for ads and short micro-explainers."
-                  style="font-size: 14px"
-                >
-                  Pas untuk iklan dan micro-explainer singkat.
+                <div class="plan__price display">$450</div>
+                <p class="plan__desc">
+                  Great for ads and short micro-explainers.
                 </p>
               </div>
-              <div class="ls">
-                <span>Script &amp; storyboard</span
-                ><span data-en="Basic motion design">Motion design dasar</span
-                ><span>Sound design</span
-                ><span data-en="1 revision">1 kali revisi</span
-                ><span data-en="Delivery in ±1 week">Pengerjaan ±1 minggu</span>
-              </div>
-              <a class="btn b2" data-en="Choose package" href="#kontak"
-                >Pilih paket</a
+              <ul class="plan__features">
+                <li>Script &amp; storyboard</li>
+                <li>Basic motion design</li>
+                <li>Sound design</li>
+                <li>1 revision</li>
+                <li>Delivery in ±1 week</li>
+              </ul>
+              <a
+                class="btn btn--outline"
+                href="#contact"
+                data-package="Quick Ad · 15 seconds"
+                >Choose package</a
               >
-            </div>
-            <div class="pk pop" style="padding: 28px">
+            </article>
+            <article class="plan plan--popular">
               <div>
-                <div
-                  style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                  "
-                >
-                  <div class="k" style="font-size: 22px">Promo Video</div>
-                  <span
-                    data-en="POPULAR"
-                    style="
-                      font-family: &quot;Space Grotesk&quot;, sans-serif;
-                      font-size: 11px;
-                      letter-spacing: 0.1em;
-                      color: #c6ff3d;
-                    "
-                    >POPULER</span
-                  >
+                <div class="plan__head">
+                  <h3 class="plan__name">Promo Video</h3>
+                  <span class="plan__badge">POPULAR</span>
                 </div>
-                <span class="mt" data-en="30 seconds">30 detik</span>
+                <span class="meta">30 seconds</span>
               </div>
               <div>
-                <div
-                  class="k price"
-                  data-en="$1,000"
-                  style="font-size: 40px; line-height: 1.15"
-                >
-                  Rp18.400.000
+                <div class="plan__price display">$1,000</div>
+                <p class="plan__desc">The best fit for product demos.</p>
+              </div>
+              <ul class="plan__features">
+                <li>Script &amp; storyboard</li>
+                <li>Motion design premium</li>
+                <li>Sound design &amp; music</li>
+                <li>3 revisions</li>
+                <li>Delivery in ±2 weeks</li>
+              </ul>
+              <a
+                class="btn btn--primary"
+                href="#contact"
+                data-package="Promo Video · 30 seconds"
+                >Choose package</a
+              >
+            </article>
+            <article class="plan">
+              <div>
+                <div class="plan__head">
+                  <h3 class="plan__name">Full Explainer</h3>
                 </div>
-                <p
-                  data-en="The best fit for product demos."
-                  style="font-size: 14px"
-                >
-                  Pilihan paling pas untuk demo produk.
+                <span class="meta">60 seconds</span>
+              </div>
+              <div>
+                <div class="plan__price display">$1,600</div>
+                <p class="plan__desc">
+                  Full production for explaining your product.
                 </p>
               </div>
-              <div class="ls">
-                <span>Script &amp; storyboard</span
-                ><span>Motion design premium</span
-                ><span data-en="Sound design &amp; music"
-                  >Sound design &amp; musik</span
-                ><span data-en="3 revisions">3 kali revisi</span
-                ><span data-en="Delivery in ±2 weeks"
-                  >Pengerjaan ±2 minggu</span
-                >
-              </div>
-              <a class="btn b1" data-en="Choose package" href="#kontak"
-                >Pilih paket</a
+              <ul class="plan__features">
+                <li>Script &amp; storyboard</li>
+                <li>Advanced motion design</li>
+                <li>Sound design &amp; music</li>
+                <li>5 revisions</li>
+                <li>Delivery in ±3 weeks</li>
+              </ul>
+              <a
+                class="btn btn--outline"
+                href="#contact"
+                data-package="Full Explainer · 60 seconds"
+                >Choose package</a
               >
-            </div>
-            <div class="pk" style="padding: 28px">
-              <div>
-                <div
-                  style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                  "
-                >
-                  <div class="k" style="font-size: 22px">Full Explainer</div>
-                </div>
-                <span class="mt" data-en="60 seconds">60 detik</span>
-              </div>
-              <div>
-                <div
-                  class="k price"
-                  data-en="$1,600"
-                  style="font-size: 40px; line-height: 1.15"
-                >
-                  Rp29.400.000
-                </div>
-                <p
-                  data-en="Full production for explaining your product."
-                  style="font-size: 14px"
-                >
-                  Produksi lengkap untuk penjelasan produk.
-                </p>
-              </div>
-              <div class="ls">
-                <span>Script &amp; storyboard</span
-                ><span data-en="Advanced motion design"
-                  >Motion design lanjutan</span
-                ><span data-en="Sound design &amp; music"
-                  >Sound design &amp; musik</span
-                ><span data-en="5 revisions">5 kali revisi</span
-                ><span data-en="Delivery in ±3 weeks"
-                  >Pengerjaan ±3 minggu</span
-                >
-              </div>
-              <a class="btn b2" data-en="Choose package" href="#kontak"
-                >Pilih paket</a
-              >
-            </div>
+            </article>
           </div>
-        </div>
-        <div style="flex: none">
-          <div class="w s" data-about="">
-            <div
-              class="th about-photo"
-              style="width: 200px; height: 240px; background: #2a2a33"
-            >
-              <img
-                alt="Fikri Arif"
-                class="avatar"
-                height="240"
-                loading="lazy"
-                onerror="this.remove()"
-                onload="this.parentElement.classList.add('has-photo')"
-                src="images/foto-profil.jpeg"
-                width="200"
-              />
-              <div
-                style="
-                  position: absolute;
-                  left: 70px;
-                  top: 44px;
-                  width: 60px;
-                  height: 60px;
-                  border-radius: 30px;
-                  background: #6e6e7c;
-                "
-              ></div>
-              <div
-                style="
-                  position: absolute;
-                  left: 36px;
-                  top: 118px;
-                  width: 128px;
-                  height: 140px;
-                  border-radius: 64px;
-                  background: #6e6e7c;
-                "
-              ></div>
-            </div>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                gap: 16px;
-                max-width: 640px;
-              "
-            >
-              <span class="ey" data-en="ABOUT" style="margin: 0">TENTANG</span>
-              <h2>Fikri Arif</h2>
-              <span class="mt" data-en="Motion designer · [City]"
-                >Motion designer · [Kota]</span
-              >
-              <p
-                data-en="[2–3 sentences: your SaaS experience, tools you use (After Effects, Cinema 4D, etc.), and how you work.]"
-                style="font-size: 18px"
-              >
-                [2–3 kalimat: pengalaman di SaaS, tools yang dipakai (After
-                Effects, Cinema 4D, dll), dan cara kerja kamu.]
-              </p>
-            </div>
+        </section>
+        <section class="container section about" id="about">
+          <div class="about__photo">
+            <img
+              class="about__avatar"
+              src="images/foto-profil.jpeg"
+              alt="Fikri Arif"
+              width="200"
+              height="240"
+              loading="lazy"
+            />
           </div>
-        </div>
-        <div class="w s split" id="faq">
-          <div style="display: flex; flex-direction: column; gap: 20px">
-            <span class="ey" style="margin: 0">FAQ</span>
-            <h2 data-en="Frequently asked questions.">
-              Pertanyaan yang sering ditanyakan.
-            </h2>
-            <p
-              data-en="Can’t find your answer? Ask through the form below."
-              style="font-size: 18px"
-            >
-              Tidak menemukan jawabanmu? Tanyakan lewat form di bawah.
+          <div class="about__content">
+            <span class="eyebrow eyebrow--flush">ABOUT</span>
+            <h2>Fikri Arif</h2>
+            <span class="meta">Motion designer · [City]</span>
+            <p class="lead">
+              [2–3 sentences: your SaaS experience, tools you use (After
+              Effects, Cinema 4D, etc.), and how you work.]
+            </p>
+          </div>
+        </section>
+        <section class="container section split" id="faq">
+          <div class="split__intro split__intro--sticky">
+            <span class="eyebrow eyebrow--flush">FAQ</span>
+            <h2>Frequently asked questions.</h2>
+            <p class="lead">
+              Can’t find your answer? Ask through the form below.
             </p>
           </div>
           <div>
-            <details class="fq">
-              <summary style="font-size: 20px">
-                <span data-en="How long does one video take?"
-                  >Berapa lama pengerjaan satu video?</span
+            <details class="faq-item">
+              <summary>
+                <span>How long does one video take?</span
                 ><svg
                   aria-hidden="true"
-                  class="pm"
+                  class="faq-item__icon"
                   fill="none"
                   height="20"
                   stroke="#C6FF3D"
@@ -815,22 +404,18 @@
                   <path d="M10 3v14M3 10h14"></path>
                 </svg>
               </summary>
-              <p
-                data-en="Usually 1–3 weeks, depending on length and complexity. If you have a tight deadline, mention it in the form so we can plan for it from the start."
-                style="font-size: 17px"
-              >
-                Umumnya 1–3 minggu, tergantung durasi dan kompleksitasnya. Kalau
-                ada deadline yang mendesak, ceritakan di form supaya bisa kita
-                atur dari awal.
+              <p class="faq-item__answer">
+                Usually 1–3 weeks, depending on length and complexity. If you
+                have a tight deadline, mention it in the form so we can plan for
+                it from the start.
               </p>
             </details>
-            <details class="fq">
-              <summary style="font-size: 20px">
-                <span data-en="What should I prepare before we start?"
-                  >Apa yang perlu saya siapkan sebelum mulai?</span
+            <details class="faq-item">
+              <summary>
+                <span>What should I prepare before we start?</span
                 ><svg
                   aria-hidden="true"
-                  class="pm"
+                  class="faq-item__icon"
                   fill="none"
                   height="20"
                   stroke="#C6FF3D"
@@ -841,22 +426,18 @@
                   <path d="M10 3v14M3 10h14"></path>
                 </svg>
               </summary>
-              <p
-                data-en="It doesn’t have to be complete. Ideally a logo, brand guidelines, and screenshots or Figma files of your product. No script or storyboard yet? I’ll help from the start."
-                style="font-size: 17px"
-              >
-                Tidak harus lengkap. Idealnya ada logo, brand guidelines, serta
-                screenshot atau file Figma produkmu. Kalau naskah dan storyboard
-                belum ada, saya bantu dari awal.
+              <p class="faq-item__answer">
+                It doesn’t have to be complete. Ideally a logo, brand
+                guidelines, and screenshots or Figma files of your product. No
+                script or storyboard yet? I’ll help from the start.
               </p>
             </details>
-            <details class="fq">
-              <summary style="font-size: 20px">
-                <span data-en="How many revisions are included?"
-                  >Berapa kali revisi yang termasuk?</span
+            <details class="faq-item">
+              <summary>
+                <span>How many revisions are included?</span
                 ><svg
                   aria-hidden="true"
-                  class="pm"
+                  class="faq-item__icon"
                   fill="none"
                   height="20"
                   stroke="#C6FF3D"
@@ -867,22 +448,18 @@
                   <path d="M10 3v14M3 10h14"></path>
                 </svg>
               </summary>
-              <p
-                data-en="Revisions are included in the price: 1 for Quick Ad, 3 for Promo Video, and 5 for Full Explainer. [Extra revision terms: e.g. charged per revision or per hour]."
-                style="font-size: 17px"
-              >
-                Revisi sudah termasuk di harga: 1 kali untuk Quick Ad, 3 kali
-                untuk Promo Video, dan 5 kali untuk Full Explainer. [Ketentuan
-                revisi tambahan: mis. dihitung per revisi atau per jam].
+              <p class="faq-item__answer">
+                Revisions are included in the price: 1 for Quick Ad, 3 for Promo
+                Video, and 5 for Full Explainer. [Extra revision terms: e.g.
+                charged per revision or per hour].
               </p>
             </details>
-            <details class="fq">
-              <summary style="font-size: 20px">
-                <span data-en="How does payment work?"
-                  >Bagaimana sistem pembayarannya?</span
+            <details class="faq-item">
+              <summary>
+                <span>How does payment work?</span
                 ><svg
                   aria-hidden="true"
-                  class="pm"
+                  class="faq-item__icon"
                   fill="none"
                   height="20"
                   stroke="#C6FF3D"
@@ -893,22 +470,18 @@
                   <path d="M10 3v14M3 10h14"></path>
                 </svg>
               </summary>
-              <p
-                data-en="[Payment terms: e.g. deposit upfront, balance before final files are sent]. We’ll agree on the details over chat before the project starts."
-                style="font-size: 17px"
-              >
-                [Ketentuan pembayaran: mis. DP di awal dan pelunasan sebelum
-                file final dikirim]. Detailnya kita sepakati lewat chat sebelum
-                project dimulai.
+              <p class="faq-item__answer">
+                [Payment terms: e.g. deposit upfront, balance before final files
+                are sent]. We’ll agree on the details over chat before the
+                project starts.
               </p>
             </details>
-            <details class="fq">
-              <summary style="font-size: 20px">
-                <span data-en="What files will I receive?"
-                  >File apa saja yang saya terima?</span
+            <details class="faq-item">
+              <summary>
+                <span>What files will I receive?</span
                 ><svg
                   aria-hidden="true"
-                  class="pm"
+                  class="faq-item__icon"
                   fill="none"
                   height="20"
                   stroke="#C6FF3D"
@@ -919,21 +492,17 @@
                   <path d="M10 3v14M3 10h14"></path>
                 </svg>
               </summary>
-              <p
-                data-en="Final MP4 files in every ratio you need, such as 16:9, 1:1, and 9:16. [Project files: available or not]."
-                style="font-size: 17px"
-              >
-                File final MP4 di semua rasio yang dibutuhkan, misalnya 16:9,
-                1:1, dan 9:16. [Project file: tersedia atau tidak].
+              <p class="faq-item__answer">
+                Final MP4 files in every ratio you need, such as 16:9, 1:1, and
+                9:16. [Project files: available or not].
               </p>
             </details>
-            <details class="fq">
-              <summary style="font-size: 20px">
-                <span data-en="Are sound design and voiceover included?"
-                  >Apakah sound design dan voiceover sudah termasuk?</span
+            <details class="faq-item">
+              <summary>
+                <span>Are sound design and voiceover included?</span
                 ><svg
                   aria-hidden="true"
-                  class="pm"
+                  class="faq-item__icon"
                   fill="none"
                   height="20"
                   stroke="#C6FF3D"
@@ -944,236 +513,146 @@
                   <path d="M10 3v14M3 10h14"></path>
                 </svg>
               </summary>
-              <p
-                data-en="Sound design and music are included. For voiceover, [terms: e.g. you provide it or I help you find one]."
-                style="font-size: 17px"
-              >
-                Sound design dan musik sudah termasuk. Untuk voiceover,
-                [ketentuan: mis. kamu yang menyediakan atau saya bantu carikan].
+              <p class="faq-item__answer">
+                Sound design and music are included. For voiceover, [terms: e.g.
+                you provide it or I help you find one].
               </p>
             </details>
           </div>
-        </div>
-        <div class="w s" id="kontak" style="position: relative">
-          <div class="gp contact">
-            <div style="display: flex; flex-direction: column; gap: 24px">
-              <span class="ey" data-en="START A PROJECT" style="margin: 0"
-                >MULAI PROJECT</span
-              >
-              <h2 data-en="Tell me what you’re building.">
-                Ceritakan apa yang sedang kamu bangun.
-              </h2>
-              <p
-                data-en="Fill in the basics and we’ll figure out the best next step together."
-                style="font-size: 18px"
-              >
-                Isi data dasarnya. Saya cari langkah terbaik berikutnya bersama
-                kamu.
+        </section>
+        <section class="container section" id="contact">
+          <div class="contact glass-panel">
+            <div class="contact__intro">
+              <span class="eyebrow eyebrow--flush">START A PROJECT</span>
+              <h2>Tell me what you’re building.</h2>
+              <p class="lead">
+                Fill in the basics and we’ll figure out the best next step
+                together.
               </p>
-              <div
-                style="
-                  display: flex;
-                  flex-direction: column;
-                  gap: 16px;
-                  margin-top: 12px;
-                "
-              >
-                <div style="display: flex; gap: 14px; align-items: center">
-                  <span
-                    class="n"
-                    style="
-                      width: 36px;
-                      height: 36px;
-                      border: 1px solid #c6ff3d;
-                      border-radius: 18px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      flex: none;
-                      padding: 0;
-                    "
-                    >1</span
-                  ><span
-                    data-en="I reply within 24 hours"
-                    style="font-size: 16px; color: #d8d8e0"
-                    >Saya balas dalam 24 jam</span
-                  >
-                </div>
-                <div style="display: flex; gap: 14px; align-items: center">
-                  <span
-                    class="n"
-                    style="
-                      width: 36px;
-                      height: 36px;
-                      border: 1px solid #c6ff3d;
-                      border-radius: 18px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      flex: none;
-                      padding: 0;
-                    "
-                    >2</span
-                  ><span
-                    data-en="We align on direction over WhatsApp"
-                    style="font-size: 16px; color: #d8d8e0"
-                    >Kita samakan arah lewat chat WhatsApp</span
-                  >
-                </div>
-                <div style="display: flex; gap: 14px; align-items: center">
-                  <span
-                    class="n"
-                    style="
-                      width: 36px;
-                      height: 36px;
-                      border: 1px solid #c6ff3d;
-                      border-radius: 18px;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      flex: none;
-                      padding: 0;
-                    "
-                    >3</span
-                  ><span
-                    data-en="A clear proposal, timeline, and price"
-                    style="font-size: 16px; color: #d8d8e0"
-                    >Proposal, timeline, dan harga yang jelas</span
-                  >
-                </div>
-              </div>
-              <span
-                class="mt"
-                data-en="Or email me directly: [email@domain.com]"
-                style="margin-top: 12px"
-                >Atau kirim langsung: [email@domain.com]</span
+              <ol class="contact__steps">
+                <li class="contact__step">
+                  <span class="contact__step-num">1</span>I reply within 24
+                  hours
+                </li>
+                <li class="contact__step">
+                  <span class="contact__step-num">2</span>We align on direction
+                  over WhatsApp
+                </li>
+                <li class="contact__step">
+                  <span class="contact__step-num">3</span>A clear proposal,
+                  timeline, and price
+                </li>
+              </ol>
+              <span class="meta contact__email"
+                >Or email me directly: [email@domain.com]</span
               >
             </div>
             <form class="form" id="brief">
-              <div class="fields">
+              <div class="form__grid">
                 <div>
-                  <label class="fl" data-en="Name" for="nm">Nama</label
+                  <label class="form__label" for="name">Name</label
                   ><input
-                    class="fi"
-                    data-en-placeholder="Full name"
-                    id="nm"
-                    name="nama"
-                    placeholder="Nama lengkap"
-                    required=""
+                    class="form__input"
+                    id="name"
+                    name="name"
                     type="text"
+                    placeholder="Full name"
+                    required
                   />
                 </div>
                 <div>
-                  <label class="fl" data-en="Work email" for="em"
-                    >Email kerja</label
+                  <label class="form__label" for="email">Work email</label
                   ><input
-                    class="fi"
-                    data-en-placeholder="name@company.com"
-                    id="em"
+                    class="form__input"
+                    id="email"
                     name="email"
-                    placeholder="nama@perusahaan.com"
                     type="email"
+                    placeholder="name@company.com"
                   />
                 </div>
                 <div>
-                  <label class="fl" data-en="Company / product" for="co"
-                    >Perusahaan / produk</label
+                  <label class="form__label" for="company"
+                    >Company / product</label
                   ><input
-                    class="fi"
-                    data-en-placeholder="Your product name"
-                    id="co"
-                    name="produk"
-                    placeholder="Nama produkmu"
+                    class="form__input"
+                    id="company"
+                    name="company"
                     type="text"
+                    placeholder="Your product name"
                   />
                 </div>
                 <div>
-                  <label class="fl" for="dl">Target deadline</label
+                  <label class="form__label" for="deadline"
+                    >Target deadline</label
                   ><input
-                    class="fi"
-                    id="dl"
+                    class="form__input"
+                    id="deadline"
                     name="deadline"
-                    placeholder=""
                     type="date"
                   />
                 </div>
-                <div class="full">
-                  <span class="fl" data-en="Project type">Jenis project</span>
-                  <div
-                    aria-label="Jenis project"
-                    class="cg"
-                    data-en-aria-label="Project type"
-                    role="radiogroup"
-                  >
+                <fieldset class="form__full form__fieldset">
+                  <legend class="form__label">Project type</legend>
+                  <div class="chips">
                     <input
-                      checked=""
-                      class="ck"
-                      id="pt0"
-                      name="jenis"
+                      class="chip__input"
+                      id="type-0"
+                      name="projectType"
                       type="radio"
                       value="SaaS Explainer"
-                    /><label class="chip" for="pt0">SaaS Explainer</label
-                    ><input
-                      class="ck"
-                      id="pt1"
-                      name="jenis"
+                      checked
+                    /><label class="chip" for="type-0">SaaS Explainer</label>
+                    <input
+                      class="chip__input"
+                      id="type-1"
+                      name="projectType"
                       type="radio"
                       value="UI Motion"
-                    /><label class="chip" for="pt1">UI Motion</label
-                    ><input
-                      class="ck"
-                      id="pt2"
-                      name="jenis"
+                    /><label class="chip" for="type-1">UI Motion</label>
+                    <input
+                      class="chip__input"
+                      id="type-2"
+                      name="projectType"
                       type="radio"
                       value="Product Launch"
-                    /><label class="chip" for="pt2">Product Launch</label
-                    ><input
-                      class="ck"
-                      id="pt3"
-                      name="jenis"
+                    /><label class="chip" for="type-2">Product Launch</label>
+                    <input
+                      class="chip__input"
+                      id="type-3"
+                      name="projectType"
                       type="radio"
                       value="Motion Ads"
-                    /><label class="chip" for="pt3">Motion Ads</label
-                    ><input
-                      class="ck"
-                      data-en-value="Other"
-                      id="pt4"
-                      name="jenis"
+                    /><label class="chip" for="type-3">Motion Ads</label>
+                    <input
+                      class="chip__input"
+                      id="type-4"
+                      name="projectType"
                       type="radio"
-                      value="Lainnya"
-                    /><label class="chip" data-en="Other" for="pt4"
-                      >Lainnya</label
-                    >
+                      value="Other"
+                    /><label class="chip" for="type-4">Other</label>
                   </div>
-                </div>
-                <div class="full">
-                  <label class="fl" data-en="Package" for="pk">Paket</label>
-                  <div style="position: relative">
-                    <select class="fi sel" id="pk" name="paket">
-                      <option data-en="Choose package">Pilih paket</option>
-                      <option data-en="Quick Ad · 15 seconds">
-                        Quick Ad · 15 detik
-                      </option>
-                      <option data-en="Promo Video · 30 seconds">
-                        Promo Video · 30 detik
-                      </option>
-                      <option data-en="Full Explainer · 60 seconds">
-                        Full Explainer · 60 detik
-                      </option>
-                      <option>Custom</option></select
-                    ><svg
+                </fieldset>
+                <div class="form__full">
+                  <label class="form__label" for="package">Package</label>
+                  <div class="form__select-wrap">
+                    <select
+                      class="form__input form__select"
+                      id="package"
+                      name="package"
+                    >
+                      <option value="">Choose package</option>
+                      <option>Quick Ad · 15 seconds</option>
+                      <option>Promo Video · 30 seconds</option>
+                      <option>Full Explainer · 60 seconds</option>
+                      <option>Custom</option>
+                    </select>
+                    <svg
                       aria-hidden="true"
+                      class="form__select-icon"
                       fill="none"
                       height="16"
                       stroke="#C6FF3D"
                       stroke-width="2"
-                      style="
-                        position: absolute;
-                        right: 18px;
-                        top: 50%;
-                        margin-top: -8px;
-                        pointer-events: none;
-                      "
                       viewBox="0 0 16 16"
                       width="16"
                     >
@@ -1181,134 +660,109 @@
                     </svg>
                   </div>
                 </div>
-                <div class="full">
-                  <span class="fl"
-                    ><span data-en="Materials you already have "
-                      >Materi yang sudah kamu siapkan </span
-                    ><span
-                      data-en="(select all that apply)"
-                      style="text-transform: none; letter-spacing: 0"
-                      >(boleh pilih lebih dari satu)</span
-                    ></span
-                  >
-                  <div
-                    aria-label="Materi yang sudah kamu siapkan"
-                    class="cg"
-                    data-en-aria-label="Materials you already have"
-                    role="group"
-                  >
+                <fieldset class="form__full form__fieldset">
+                  <legend class="form__label">
+                    Materials you already have
+                    <span class="form__hint">(select all that apply)</span>
+                  </legend>
+                  <div class="chips">
                     <input
-                      class="ck"
-                      data-en-value="Script"
-                      id="mt0"
-                      name="materi"
+                      class="chip__input"
+                      id="material-0"
+                      name="materials"
                       type="checkbox"
-                      value="Script / naskah"
-                    /><label class="chip" data-en="Script" for="mt0"
-                      >Script / naskah</label
-                    ><input
-                      class="ck"
-                      id="mt1"
-                      name="materi"
+                      value="Script"
+                    /><label class="chip" for="material-0">Script</label>
+                    <input
+                      class="chip__input"
+                      id="material-1"
+                      name="materials"
                       type="checkbox"
                       value="Voiceover"
-                    /><label class="chip" for="mt1">Voiceover</label
-                    ><input
-                      class="ck"
-                      id="mt2"
-                      name="materi"
+                    /><label class="chip" for="material-1">Voiceover</label>
+                    <input
+                      class="chip__input"
+                      id="material-2"
+                      name="materials"
                       type="checkbox"
                       value="Storyboard"
-                    /><label class="chip" for="mt2">Storyboard</label
-                    ><input
-                      class="ck"
-                      id="mt3"
-                      name="materi"
+                    /><label class="chip" for="material-2">Storyboard</label>
+                    <input
+                      class="chip__input"
+                      id="material-3"
+                      name="materials"
                       type="checkbox"
                       value="Brand guidelines"
-                    /><label class="chip" for="mt3">Brand guidelines</label
-                    ><input
-                      class="ck"
-                      id="mt4"
-                      name="materi"
+                    /><label class="chip" for="material-3"
+                      >Brand guidelines</label
+                    >
+                    <input
+                      class="chip__input"
+                      id="material-4"
+                      name="materials"
                       type="checkbox"
                       value="Logo"
-                    /><label class="chip" for="mt4">Logo</label
-                    ><input
-                      class="ck"
-                      data-en-value="Figma files"
-                      id="mt5"
-                      name="materi"
+                    /><label class="chip" for="material-4">Logo</label>
+                    <input
+                      class="chip__input"
+                      id="material-5"
+                      name="materials"
                       type="checkbox"
-                      value="File Figma"
-                    /><label class="chip" data-en="Figma files" for="mt5"
-                      >File Figma</label
-                    ><input
-                      class="ck"
-                      data-en-value="Product UI screenshots"
-                      id="mt6"
-                      name="materi"
+                      value="Figma files"
+                    /><label class="chip" for="material-5">Figma files</label>
+                    <input
+                      class="chip__input"
+                      id="material-6"
+                      name="materials"
                       type="checkbox"
-                      value="Screenshot UI produk"
-                    /><label
-                      class="chip"
-                      data-en="Product UI screenshots"
-                      for="mt6"
-                      >Screenshot UI produk</label
-                    ><input
-                      class="ck"
-                      data-en-value="References / inspiration"
-                      id="mt7"
-                      name="materi"
-                      type="checkbox"
-                      value="Referensi / inspirasi"
-                    /><label
-                      class="chip"
-                      data-en="References / inspiration"
-                      for="mt7"
-                      >Referensi / inspirasi</label
-                    ><input
-                      class="ck"
-                      data-en-value="Nothing yet"
-                      id="mt8"
-                      name="materi"
-                      type="checkbox"
-                      value="Belum ada"
-                    /><label class="chip" data-en="Nothing yet" for="mt8"
-                      >Belum ada</label
+                      value="Product UI screenshots"
+                    /><label class="chip" for="material-6"
+                      >Product UI screenshots</label
                     >
+                    <input
+                      class="chip__input"
+                      id="material-7"
+                      name="materials"
+                      type="checkbox"
+                      value="References / inspiration"
+                    /><label class="chip" for="material-7"
+                      >References / inspiration</label
+                    >
+                    <input
+                      class="chip__input"
+                      id="material-8"
+                      name="materials"
+                      type="checkbox"
+                      value="Nothing yet"
+                      data-exclusive
+                    /><label class="chip" for="material-8">Nothing yet</label>
                   </div>
-                </div>
-                <div class="full">
-                  <label class="fl" data-en="Project summary" for="sm"
-                    >Ringkasan project</label
+                </fieldset>
+                <div class="form__full">
+                  <label class="form__label" for="summary"
+                    >Project summary</label
                   ><textarea
-                    class="fi"
-                    data-en-placeholder="What do you want to launch or explain?"
-                    id="sm"
-                    name="ringkasan"
-                    placeholder="Apa yang mau kamu luncurkan atau jelaskan?"
-                    required=""
+                    class="form__input"
+                    id="summary"
+                    name="summary"
+                    placeholder="What do you want to launch or explain?"
+                    required
                   ></textarea>
                 </div>
-                <div class="full">
-                  <label class="fl" data-en="Reference link (optional)" for="rf"
-                    >Link referensi (opsional)</label
+                <div class="form__full">
+                  <label class="form__label" for="reference"
+                    >Reference link (optional)</label
                   ><input
-                    class="fi"
-                    id="rf"
-                    name="referensi"
-                    placeholder="https://"
+                    class="form__input"
+                    id="reference"
+                    name="reference"
                     type="url"
+                    placeholder="https://"
                   />
                 </div>
               </div>
-              <button
-                class="btn b1"
-                style="gap: 10px; width: 100%"
-                type="submit"
-              >
-                <span data-en="Continue on WhatsApp ">Lanjut via WhatsApp </span
+              <button class="btn btn--primary form__submit" type="submit">
+                <span>Continue on WhatsApp</span
                 ><svg
                   aria-hidden="true"
                   fill="none"
@@ -1319,34 +773,24 @@
                   width="20"
                 >
                   <path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.5z"></path>
-                </svg></button
-              ><span
-                class="mt"
-                data-en="WhatsApp will open with your details filled in. You can check them before sending."
-                style="text-align: center"
-                >WhatsApp akan terbuka dengan detail yang sudah terisi. Kamu
-                bisa mengeceknya dulu sebelum dikirim.</span
+                </svg>
+              </button>
+              <span class="meta form__note"
+                >WhatsApp will open with your details filled in. You can check
+                them before sending.</span
               >
             </form>
           </div>
-        </div>
+        </section>
       </main>
-      <footer
-        class="w foot"
-        style="
-          padding-top: 28px;
-          padding-bottom: 40px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          border-top: 1px solid rgba(255, 255, 255, 0.08);
-        "
-      >
-        <span class="mt">© 2026 Fikri Arif</span>
-        <div style="display: flex; gap: 8px">
-          <a class="pill" href="#kontak">Instagram</a
-          ><a class="pill" href="#kontak">TikTok</a
-          ><a class="pill" data-mail="" href="mailto:email@domain.com">Email</a>
+      <footer class="container footer">
+        <span class="meta">© 2026 Fikri Arif</span>
+        <div class="footer__links">
+          <a class="pill" href="#contact">Instagram</a
+          ><a class="pill" href="#contact">TikTok</a
+          ><a class="pill" href="mailto:email@domain.com" data-email-link
+            >Email</a
+          >
         </div>
       </footer>
     </div>

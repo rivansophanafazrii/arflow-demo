@@ -1,207 +1,245 @@
-// ===== Ganti dengan data asli =====
+/**
+ * arflow.co — landing page behaviour
+ * 1. Config  2. Helpers  3. Video frames + loading screen  4. Fullscreen  5. Forms & CTAs
+ */
+
+// 1. Config -------------------------------------------------------------------
 const CONFIG = {
-  whatsapp: "6289660481186", // format 62..., tanpa + atau spasi
+  whatsapp: "6289660481186", // country code first, no "+" or spaces
   email: "domain@example.com",
+  maxLoadWait: 20000, // ms: the page opens anyway if a video fails or is slow
 };
 
+const MESSAGES = {
+  question: "Hi, I have a question about a motion design project.",
+  intro: "Hi, I’d like to start a project.",
+  labels: {
+    name: "Name",
+    email: "Email",
+    company: "Company/product",
+    deadline: "Target deadline",
+    projectType: "Project type",
+    package: "Package",
+    materials: "Materials",
+    summary: "Summary",
+    reference: "Reference",
+  },
+};
+
+const FULLSCREEN_ICON =
+  '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/></svg>';
+
+// 2. Helpers ------------------------------------------------------------------
+const root = document.documentElement;
 const form = document.getElementById("brief");
-// ===== Bahasa ID / EN =====
-// Teks Indonesia ada di HTML, teks Inggris di atribut data-en*
-const ATTRS = ["placeholder", "aria-label", "content", "value"];
-const items = [];
-document.querySelectorAll("*").forEach((el) => {
-  if (el.hasAttribute("data-en"))
-    items.push({ el, id: el.textContent, en: el.getAttribute("data-en") });
-  ATTRS.forEach((attr) => {
-    if (el.hasAttribute(`data-en-${attr}`))
-      items.push({
-        el,
-        attr,
-        id: el.getAttribute(attr),
-        en: el.getAttribute(`data-en-${attr}`),
-      });
-  });
-});
-
-let lang = "en";
-function setLang(next) {
-  lang = next === "id" ? "id" : "en";
-  items.forEach((item) => {
-    if (item.attr) item.el.setAttribute(item.attr, item[lang]);
-    else item.el.textContent = item[lang];
-  });
-  document.documentElement.lang = lang;
-  document
-    .querySelectorAll("[data-lang]")
-    .forEach((btn) =>
-      btn.setAttribute("aria-pressed", btn.dataset.lang === lang),
-    );
-}
-document.querySelectorAll("[data-lang]").forEach((btn) =>
-  btn.addEventListener("click", () => {
-    setLang(btn.dataset.lang);
-    try {
-      localStorage.setItem("arflow-lang", lang);
-    } catch (e) {} // simpan hanya pilihan pengunjung
-  }),
-);
-
-// Urutan: ?lang=id di URL, lalu pilihan pengunjung, lalu Inggris
-let saved;
-try {
-  saved = localStorage.getItem("arflow-lang");
-} catch (e) {}
-setLang(new URLSearchParams(location.search).get("lang") || saved);
-
-const MSG = {
-  id: {
-    ask: "Halo, saya ingin tanya soal project motion design.",
-    start: "Halo, saya ingin memulai project.",
-    labels: [
-      "Nama",
-      "Email",
-      "Perusahaan/produk",
-      "Target deadline",
-      "Jenis project",
-      "Paket",
-      "Materi",
-      "Ringkasan",
-      "Referensi",
-    ],
-  },
-  en: {
-    ask: "Hi, I have a question about a motion design project.",
-    start: "Hi, I’d like to start a project.",
-    labels: [
-      "Name",
-      "Email",
-      "Company/product",
-      "Target deadline",
-      "Project type",
-      "Package",
-      "Materials",
-      "Summary",
-      "Reference",
-    ],
-  },
-};
-
-const openWA = (text) =>
-  window.open(
-    `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`,
-    "_blank",
-    "noopener",
-  );
-
-// Tombol "Chat via WhatsApp"
-document.querySelector("[data-wa]").addEventListener("click", (e) => {
-  e.preventDefault();
-  openWA(MSG[lang].ask);
-});
-
-// Email
-document.querySelector("[data-mail]").href = `mailto:${CONFIG.email}`;
-
-// Video otomatis di setiap frame. Sumbernya diatur lewat data-video di index.html
-const reduceMotion = window.matchMedia(
+const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
-function loadVideo(frame) {
-  const src = (frame.dataset.video || "").trim();
-  if (!src) return;
-  const hero = frame.id === "reel"; // hanya hero yang punya kontrol (untuk menyalakan suara)
-  const yt = src.match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);
+const openWhatsApp = (text) => {
+  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank", "noopener");
+};
+
+// 3. Video frames + loading screen --------------------------------------------
+const frames = [...document.querySelectorAll("[data-video]")];
+const loaderFill = document.getElementById("loaderFill");
+const loaderText = document.getElementById("loaderText");
+
+/** Builds an iframe (YouTube/Vimeo link) or a muted looping <video> inside a frame. */
+function createPlayer(frame, src, onStarted) {
+  const youtube = src.match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/);
   const vimeo = src.match(/vimeo\.com\/(\d+)/);
-  let player;
-  if (yt || vimeo) {
-    player = document.createElement("iframe");
-    player.src = yt
-      ? `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&mute=1&loop=1&playlist=${yt[1]}&playsinline=1`
+
+  if (youtube || vimeo) {
+    const iframe = document.createElement("iframe");
+    iframe.src = youtube
+      ? `https://www.youtube-nocookie.com/embed/${youtube[1]}?autoplay=1&mute=1&loop=1&playlist=${youtube[1]}&playsinline=1`
       : `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1&muted=1&loop=1`;
-    player.allow = "autoplay; fullscreen; picture-in-picture";
-    player.title = "Video";
-    frame.classList.add("playing");
-  } else {
-    player = document.createElement("video");
-    Object.assign(player, {
-      muted: true,
-      loop: true,
-      playsInline: true,
-      preload: "auto",
-      autoplay: !reduceMotion,
-      controls: hero || reduceMotion,
-      src,
-    });
-    player.addEventListener("loadeddata", () => frame.classList.add("playing"));
-    player.addEventListener("error", () => player.remove()); // file belum ada: tampilan awal tetap
+    iframe.allow = "autoplay; fullscreen; picture-in-picture";
+    iframe.title = "Video";
+    iframe.addEventListener("load", onStarted);
+    frame.classList.add("is-playing");
+    return iframe;
   }
-  player.classList.add("player");
-  frame.append(player);
+
+  const isHero = frame.classList.contains("hero__reel");
+  const video = Object.assign(document.createElement("video"), {
+    src,
+    muted: true,
+    loop: true,
+    playsInline: true,
+    preload: "auto",
+    autoplay: !prefersReducedMotion,
+    controls: isHero || prefersReducedMotion,
+  });
+  video.addEventListener("loadeddata", () => {
+    frame.classList.add("is-playing");
+    if (prefersReducedMotion) onStarted();
+  });
+  video.addEventListener("playing", onStarted, { once: true });
+  video.addEventListener("error", () => {
+    // missing file: keep the placeholder
+    video.remove();
+    onStarted();
+  });
+  video.addEventListener("webkitbeginfullscreen", () =>
+    setFullscreenState(video, true),
+  ); // iPhone
+  video.addEventListener("webkitendfullscreen", () =>
+    setFullscreenState(video, false),
+  );
+  return video;
 }
 
-// Muat saat frame terlihat, jeda saat keluar layar (hemat kuota dan baterai)
-const watcher = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      const player = target.querySelector(".player");
-      if (!player) {
-        if (isIntersecting) loadVideo(target);
-        return;
-      }
-      if (player.tagName !== "VIDEO" || reduceMotion) return;
-      if (isIntersecting)
-        player.play().catch(() => {
-          player.controls = true;
-        });
-      else player.pause();
-    });
-  },
-  { threshold: 0.25 },
-);
-document
-  .querySelectorAll("[data-video]")
-  .forEach((frame) => watcher.observe(frame));
+/** Loads one frame. Resolves when it plays, fails, or autoplay is blocked. */
+function loadFrame(frame) {
+  return new Promise((resolve) => {
+    const src = (frame.dataset.video || "").trim();
+    if (!src) return resolve();
 
-// "Pilih paket" -> isi dropdown di form (urutan kartu = urutan opsi)
-document.querySelectorAll(".plans a").forEach((btn, i) => {
-  btn.addEventListener("click", () => {
-    form.elements.paket.selectedIndex = i + 1;
+    const player = createPlayer(frame, src, resolve);
+    player.classList.add("media__player");
+    frame.append(player, createFullscreenButton(frame));
+
+    if (player.tagName === "VIDEO" && !prefersReducedMotion) {
+      player.play().catch(() => {
+        // autoplay blocked: show controls, don't block the page
+        player.controls = true;
+        resolve();
+      });
+    }
+  });
+}
+
+function initLoadingScreen() {
+  let loaded = 0;
+  let opened = false;
+
+  const open = () => {
+    if (opened) return;
+    opened = true;
+    root.classList.add("is-loaded");
+    pauseVideosOutOfView();
+  };
+  const onFrameReady = () => {
+    loaded += 1;
+    const percent = Math.round((loaded / frames.length) * 100);
+    loaderFill.style.width = `${percent}%`;
+    loaderText.textContent = `Loading ${percent}%`;
+    if (loaded === frames.length) setTimeout(open, 350);
+  };
+
+  if (!frames.length) return open();
+  frames.forEach((frame) => loadFrame(frame).then(onFrameReady));
+  setTimeout(open, CONFIG.maxLoadWait);
+}
+
+/** Saves battery and data: pause videos that scroll away, resume when visible. */
+function pauseVideosOutOfView() {
+  if (prefersReducedMotion) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        const video = target.querySelector("video.media__player");
+        if (!video) return;
+        if (isIntersecting)
+          video.play().catch(() => {
+            video.controls = true;
+          });
+        else video.pause();
+      });
+    },
+    { threshold: 0.25 },
+  );
+  frames.forEach((frame) => observer.observe(frame));
+}
+
+// 4. Fullscreen ---------------------------------------------------------------
+let fullscreenVideo = null;
+
+function createFullscreenButton(frame) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "media__fullscreen";
+  button.setAttribute("aria-label", "Fullscreen");
+  button.innerHTML = FULLSCREEN_ICON;
+  button.addEventListener("click", () =>
+    toggleFullscreen(frame.querySelector(".media__player")),
+  );
+  return button;
+}
+
+function toggleFullscreen(player) {
+  if (!player) return;
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    return;
+  }
+  const request = player.requestFullscreen || player.webkitRequestFullscreen;
+  if (request) request.call(player);
+  else if (player.webkitEnterFullscreen) player.webkitEnterFullscreen(); // iPhone
+}
+
+/** Fullscreen turns sound and controls on; leaving restores the silent loop. */
+function setFullscreenState(video, active) {
+  if (video?.tagName !== "VIDEO") return;
+  const keepControls = video.closest(".hero__reel") || prefersReducedMotion;
+  video.muted = !active;
+  video.controls = active || Boolean(keepControls);
+}
+
+function handleFullscreenChange() {
+  const element =
+    document.fullscreenElement || document.webkitFullscreenElement;
+  if (element) {
+    fullscreenVideo = element;
+    setFullscreenState(element, true);
+  } else if (fullscreenVideo) {
+    setFullscreenState(fullscreenVideo, false);
+    fullscreenVideo = null;
+  }
+}
+document.addEventListener("fullscreenchange", handleFullscreenChange);
+document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+
+// 5. Forms & CTAs -------------------------------------------------------------
+document.querySelector("[data-whatsapp]").addEventListener("click", (event) => {
+  event.preventDefault();
+  openWhatsApp(MESSAGES.question);
+});
+
+document.querySelector("[data-email-link]").href = `mailto:${CONFIG.email}`;
+
+// "Choose package" buttons preselect the matching option in the form
+document.querySelectorAll("[data-package]").forEach((button) => {
+  button.addEventListener("click", () => {
+    form.elements.package.value = button.dataset.package;
   });
 });
 
-// "Belum ada" tidak bisa dipilih bersama materi lain
-const materi = [...form.querySelectorAll('input[name="materi"]')];
-const kosong = document.getElementById("mt8");
-materi.forEach((m) =>
-  m.addEventListener("change", () => {
-    if (!m.checked) return;
-    if (m === kosong)
-      materi.forEach((x) => {
-        if (x !== kosong) x.checked = false;
-      });
-    else kosong.checked = false;
-  }),
-);
-
-// Kirim brief ke WhatsApp (validasi bawaan browser berjalan lebih dulu)
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const d = new FormData(form);
-  const paket = form.elements.paket.selectedIndex === 0 ? "-" : d.get("paket");
-  const values = [
-    d.get("nama"),
-    d.get("email"),
-    d.get("produk"),
-    d.get("deadline"),
-    d.get("jenis"),
-    paket,
-    d.getAll("materi").join(", "),
-    d.get("ringkasan"),
-    d.get("referensi"),
-  ];
-  const lines = MSG[lang].labels.map(
-    (label, i) => `${label}: ${values[i] || "-"}`,
-  );
-  openWA([MSG[lang].start, "", ...lines].join("\n"));
+// "Nothing yet" cannot be combined with other materials
+const materials = [...form.querySelectorAll('input[name="materials"]')];
+const exclusive = form.querySelector("[data-exclusive]");
+materials.forEach((input) => {
+  input.addEventListener("change", () => {
+    if (!input.checked) return;
+    materials.forEach((other) => {
+      if (other !== input && (input === exclusive || other === exclusive))
+        other.checked = false;
+    });
+  });
 });
+
+// Send the brief to WhatsApp (native browser validation runs first)
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const value = (key) => data.getAll(key).join(", ") || "-";
+  const lines = Object.entries(MESSAGES.labels).map(
+    ([key, label]) => `${label}: ${value(key)}`,
+  );
+  openWhatsApp([MESSAGES.intro, "", ...lines].join("\n"));
+});
+
+initLoadingScreen();
